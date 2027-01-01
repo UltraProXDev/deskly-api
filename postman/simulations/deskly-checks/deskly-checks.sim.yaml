@@ -1,0 +1,15 @@
+id: <generated-id>
+simulation: Deskly Checks
+routing: path
+context: ./deskly-checks.context.yaml
+mocks:
+  - id: <generated-id>
+    routeKey: deskly
+    path: postman/mocks/deskly-mock
+    scenarios:
+      - path: postman/mocks/deskly-mock/default.js
+  - id: <generated-id>
+    routeKey: notify
+    path: postman/mocks/notifications
+    scenarios:
+      - path: postman/mocks/notifications/default.js
