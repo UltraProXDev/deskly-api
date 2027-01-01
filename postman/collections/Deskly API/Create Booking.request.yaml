@@ -2,7 +2,7 @@ $kind: http-request
 name: Create Booking
 order: 5000
 method: POST
-url: http://localhost:4000/bookings
+url: '{{baseUrl}}/bookings'
 headers:
   X-API-Key: demo-key
   Content-Type: application/json

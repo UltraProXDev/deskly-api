@@ -2,7 +2,7 @@ $kind: http-request
 name: Delete Booking
 order: 7000
 method: DELETE
-url: 'http://localhost:4000/bookings/:bookingId'
+url: '{{baseUrl}}/bookings/:bookingId'
 pathVariables:
   - key: bookingId
     value: bkg_seed01

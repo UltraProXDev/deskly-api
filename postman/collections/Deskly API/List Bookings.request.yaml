@@ -2,7 +2,7 @@ $kind: http-request
 name: List Bookings
 order: 4000
 method: GET
-url: 'http://localhost:4000/bookings?deskId=desk-1'
+url: '{{baseUrl}}/bookings?deskId=desk-1'
 queryParams:
   - key: deskId
     value: desk-1
