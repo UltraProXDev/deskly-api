@@ -1,0 +1,24 @@
+id: <generated-id>
+simulation: Deskly Faults
+routing: path
+mocks:
+  - id: <generated-id>
+    routeKey: deskly
+    path: postman/mocks/deskly-mock
+    scenarios:
+      - path: postman/mocks/deskly-mock/default.js
+        overrides:
+          conditions:
+            latency:
+              delay_ms: 1500
+            rate_limit:
+              requests_per_minute: 2
+  - id: <generated-id>
+    routeKey: notify
+    path: postman/mocks/notifications
+    scenarios:
+      - path: postman/mocks/notifications/default.js
+        overrides:
+          conditions:
+            error:
+              status_code: 503
