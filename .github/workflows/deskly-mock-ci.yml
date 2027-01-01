@@ -1,0 +1,56 @@
+name: Deskly Mock CI
+
+on:
+  push:
+    branches:
+      - 'feature/**'
+  pull_request:
+
+jobs:
+  mock-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Start Deskly mock
+        run: |
+          PORT=4510 node postman/mocks/deskly-api/default.js > mock.log 2>&1 &
+          echo $! > mock.pid
+
+      - name: Wait for mock to be ready
+        run: |
+          for i in $(seq 1 20); do
+            if curl -sf http://localhost:4510/health > /dev/null; then
+              echo "Mock is up"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Mock did not start" && cat mock.log
+          exit 1
+
+      - name: Health check hits the mock
+        run: |
+          body=$(curl -sf http://localhost:4510/health)
+          echo "Response: $body"
+          echo "$body" | grep -q '"mode":"mock"'
+          echo "$body" | grep -q '"service":"deskly"'
+
+      - name: Authenticated route requires API key
+        run: |
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:4510/desks)" = "401"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-API-Key: demo-key' http://localhost:4510/desks)" = "200"
+
+      - name: Show mock log
+        if: always()
+        run: cat mock.log || true
+
+      - name: Stop mock
+        if: always()
+        run: kill "$(cat mock.pid)" || true

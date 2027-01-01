@@ -1,0 +1,13 @@
+id: 2871db04-4481-4321-a988-fe766d07b6fa
+version: 1
+name: Deskly API
+protocol: http
+port: 4510
+autoRestartOnChange: true
+logging:
+  level: verbose
+  showBody: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true
