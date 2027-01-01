@@ -1,0 +1,11 @@
+$kind: http-request
+name: List Desks
+order: 2000
+method: GET
+url: 'http://localhost:4000/desks?zone=north'
+queryParams:
+  - key: zone
+    value: north
+    description: Optional zone filter (north, south, quiet)
+headers:
+  X-API-Key: demo-key

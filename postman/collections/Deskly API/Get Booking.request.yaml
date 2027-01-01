@@ -1,0 +1,10 @@
+$kind: http-request
+name: Get Booking
+order: 6000
+method: GET
+url: 'http://localhost:4000/bookings/:bookingId'
+pathVariables:
+  - key: bookingId
+    value: bkg_seed01
+headers:
+  X-API-Key: demo-key
