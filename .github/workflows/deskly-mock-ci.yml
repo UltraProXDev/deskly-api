@@ -18,9 +18,14 @@ jobs:
         with:
           node-version: 20
 
+      - name: Install Postman CLI
+        run: |
+          curl -o- "https://dl-cli.pstmn.io/install/linux64.sh" | sh
+          postman --version
+
       - name: Start Deskly mock
         run: |
-          PORT=4510 node postman/mocks/deskly-api/default.js > mock.log 2>&1 &
+          postman mock run ./postman/mocks/deskly-api/default.js > mock.log 2>&1 &
           echo $! > mock.pid
 
       - name: Wait for mock to be ready
