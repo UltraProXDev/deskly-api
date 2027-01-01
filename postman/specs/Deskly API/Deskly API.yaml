@@ -6,6 +6,13 @@ info:
 servers:
   - url: 'http://localhost:4000'
 paths:
+  /health:
+    get:
+      summary: Health Check
+      description: Liveness check. Does not require an API key.
+      responses:
+        '200':
+          description: Service is healthy
   /desks:
     get:
       summary: List Desks
